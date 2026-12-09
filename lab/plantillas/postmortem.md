@@ -1,6 +1,6 @@
 # Postmortem: <título corto del incidente>
 
-> Entregable del curso 1 (sesión 6). Enfoque sin culpables. Marca con [VALIDAR] lo que el agente redactó y una persona aún no confirmó.
+> Entregable del curso de agentes IA (sesión 6). Enfoque sin culpables. Marca con [VALIDAR] lo que el agente redactó y una persona aún no confirmó.
 
 | Campo | Valor |
 |---|---|

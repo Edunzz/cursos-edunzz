@@ -1,4 +1,4 @@
-// Curso 2, sesión 4. Embudo de la última hora (conteo de eventos por paso).
+// Business Events, sesión 4. Embudo de la última hora (conteo de eventos por paso).
 // Conversión = checkouts / vistas de producto; abandono = carritos sin checkout.
 fetch bizevents, from: now() - 1h
 | filter event.provider == "tienda.<alumno>"

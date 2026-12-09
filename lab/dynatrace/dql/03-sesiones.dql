@@ -1,4 +1,4 @@
-// Curso 2, sesión 4. Abandono real por SESIÓN (no por evento): cuántas
+// Business Events, sesión 4. Abandono real por SESIÓN (no por evento): cuántas
 // sesiones agregaron al carrito y cuántas terminaron en checkout.
 fetch bizevents, from: now() - 1h
 | filter event.provider == "tienda.<alumno>"

@@ -1,6 +1,6 @@
 # KPIs de negocio del caso de cliente
 
-> Curso 2, sesión 1. Antes de capturar un solo evento, define qué decisiones de negocio quieres apoyar.
+> Business Events, sesión 1. Antes de capturar un solo evento, define qué decisiones de negocio quieres apoyar.
 
 ## Caso
 

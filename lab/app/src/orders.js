@@ -5,7 +5,7 @@
 /**
  * orders: crea el pedido, calcula el total y cobra con payments (puerto 8081).
  *
- * OJO (curso 1, sesión 2): esta versión tiene telemetría POCO amigable para
+ * OJO (agentes IA, sesión 2): esta versión tiene telemetría POCO amigable para
  * un agente IA, a propósito:
  *   - el span manual se llama «process» (no dice qué hace),
  *   - no lleva atributos de negocio (pedido, total, tier, SKU),

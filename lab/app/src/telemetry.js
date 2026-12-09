@@ -17,7 +17,7 @@
  *   OTEL_EXPORTER_OTLP_ENDPOINT    p. ej. http://otel-collector:4318
  *   OTEL_RESOURCE_ATTRIBUTES       service.namespace, deployment.environment.name…
  *   OTEL_METRIC_EXPORT_INTERVAL    milisegundos entre exportaciones de métricas
- *   OTEL_SDK_DISABLED=true         apaga todo (se usa con OneAgent en el curso 2)
+ *   OTEL_SDK_DISABLED=true         apaga todo (se usa con OneAgent en el curso de Business Events)
  */
 
 const { NodeSDK } = require('@opentelemetry/sdk-node');

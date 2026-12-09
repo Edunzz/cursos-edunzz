@@ -12,7 +12,7 @@
  *   POST /api/checkout          compra («checkout») → orders → payments
  *
  * El cuerpo de /api/checkout es el que se captura como business event en el
- * curso 2: { sesion, cliente{nombre,email,tier}, pago{marca,tarjeta},
+ * Business Events: { sesion, cliente{nombre,email,tier}, pago{marca,tarjeta},
  *            carrito{items[{sku,cantidad}], total, moneda} }
  */
 

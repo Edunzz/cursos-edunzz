@@ -1,6 +1,6 @@
 # Guía de prompts del equipo
 
-> Entregable del curso 1 (sesión 4). Cópiala a tu carpeta de equipo y complétala. Cada prompt debe haberse probado en el laboratorio al menos una vez.
+> Entregable del curso de agentes IA (sesión 4). Cópiala a tu carpeta de equipo y complétala. Cada prompt debe haberse probado en el laboratorio al menos una vez.
 
 ## Reglas de oro
 

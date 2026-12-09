@@ -2,7 +2,7 @@
 # Desarrollado por Jose Eduardo Romero Jimenez
 # https://github.com/Edunzz
 #
-# Funciones comunes de los scripts del curso 2. Se carga con `source`.
+# Funciones comunes de los scripts del curso de Business Events. Se carga con `source`.
 
 source "$(dirname "${BASH_SOURCE[0]}")/../scripts/lib.sh"
 

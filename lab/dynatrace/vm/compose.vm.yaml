@@ -1,7 +1,7 @@
 # Desarrollado por Jose Eduardo Romero Jimenez
 # https://github.com/Edunzz
 #
-# Curso 2: la tienda en la VM COMPARTIDA del instructor, monitoreada por
+# Business Events: la tienda en la VM COMPARTIDA del instructor, monitoreada por
 # OneAgent en modo Full-Stack (requisito de Dynatrace para capturar business
 # events con OneAgent). Sin OpenTelemetry: OneAgent instrumenta Node.js solo.
 # Los alumnos generan tráfico desde su Codespace (lab/dynatrace/trafico.sh).

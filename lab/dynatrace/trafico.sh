@@ -2,7 +2,7 @@
 # Desarrollado por Jose Eduardo Romero Jimenez
 # https://github.com/Edunzz
 #
-# Curso 2: genera tráfico de clientes sintéticos contra la tienda de la VM
+# Business Events: genera tráfico de clientes sintéticos contra la tienda de la VM
 # compartida, con la cabecera x-alumno=<tu alias>. Así tus reglas de captura
 # solo atrapan TUS eventos.
 #   bash lab/dynatrace/trafico.sh start [visitas_por_segundo]   (por defecto 1)

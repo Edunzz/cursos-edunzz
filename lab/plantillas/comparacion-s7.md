@@ -1,6 +1,6 @@
 # Caso integrador: equipo vs. agente
 
-> Curso 1, sesión 7. Un integrante del equipo investiga sin agente; la pareja investiga con el agente. Mismo reloj, misma falla sorpresa.
+> Agentes IA, sesión 7. Un integrante del equipo investiga sin agente; la pareja investiga con el agente. Mismo reloj, misma falla sorpresa.
 
 | Criterio | Equipo (sin agente) | Agente (con validación humana) |
 |---|---|---|

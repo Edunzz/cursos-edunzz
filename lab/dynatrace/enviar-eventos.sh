@@ -2,7 +2,7 @@
 # Desarrollado por Jose Eduardo Romero Jimenez
 # https://github.com/Edunzz
 #
-# Curso 2, sesión 3: simula el sistema externo de LOGÍSTICA, que reporta
+# Business Events, sesión 3: simula el sistema externo de LOGÍSTICA, que reporta
 # entregas por la API de business events. Los datos llegan «sucios» a
 # propósito (monto como texto con «S/» y coma decimal, región sin formato y un
 # email que no debería estar) para normalizarlos en OpenPipeline.

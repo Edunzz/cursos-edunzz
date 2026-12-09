@@ -9,7 +9,7 @@
  * escenarios «sorpresa»). La caída de dependencia se simula deteniendo el
  * contenedor (`falla.sh caida`).
  *
- * OJO (curso 1, sesión 2): telemetría POCO amigable a propósito. El span
+ * OJO (agentes IA, sesión 2): telemetría POCO amigable a propósito. El span
  * manual se llama «doWork», no tiene atributos y compose.yaml publica este
  * servicio como «svc-pay-01». Solución: lab/solutions/s2/payments.js.
  */

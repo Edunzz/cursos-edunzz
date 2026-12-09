@@ -2,13 +2,13 @@
 # Desarrollado por Jose Eduardo Romero Jimenez
 # https://github.com/Edunzz
 #
-# Inyecta fallas controladas y reversibles (curso 1: sesiones 5 y 7 | reforzamiento: R3, R4 y R5).
+# Inyecta fallas controladas y reversibles (agentes IA: sesiones 5 y 7 | reforzamiento: R3, R4 y R5).
 #
 #   bash lab/scripts/falla.sh latencia   payments tarda +1,5 s en el 80 % de los cobros
 #   bash lab/scripts/falla.sh cola       payments tarda +3 s solo en el 5 % de los cobros
 #   bash lab/scripts/falla.sh errores    payments responde 503 en el 30 % de los cobros
 #   bash lab/scripts/falla.sh caida      se detiene payments (caída de dependencia)
-#   bash lab/scripts/falla.sh sorpresa [semilla]  UNA falla sin decir cuál (curso 1 S7 y R5)
+#   bash lab/scripts/falla.sh sorpresa [semilla]  UNA falla sin decir cuál (agentes IA S7 y R5)
 #   bash lab/scripts/falla.sh revelar    dice qué falla sorpresa estaba activa
 #   bash lab/scripts/falla.sh estado     muestra lo que está activo
 #   bash lab/scripts/falla.sh reset      apaga todo y vuelve a levantar payments

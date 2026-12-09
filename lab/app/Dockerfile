@@ -3,7 +3,7 @@
 #
 # Imagen única de la tienda del laboratorio: frontend, orders, payments y
 # loadgen comparten código; compose.yaml elige el servicio con `command`.
-# Debian (glibc) a propósito: es la variante que usa OneAgent en el curso 2.
+# Debian (glibc) a propósito: es la variante que usa OneAgent en el curso de Business Events.
 FROM node:24-bookworm-slim
 
 ENV NODE_ENV=production

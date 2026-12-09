@@ -10,7 +10,7 @@
  * Variables:
  *   TIENDA_URL           base del frontend (por defecto http://localhost:8080)
  *   VISITS_PER_SECOND    visitas nuevas por segundo (por defecto 2)
- *   ALUMNO               si existe, se envía en la cabecera x-alumno (curso 2:
+ *   ALUMNO               si existe, se envía en la cabecera x-alumno (Business Events:
  *                        separa el tráfico de cada alumno en la VM compartida)
  *
  * Todos los clientes y tarjetas son sintéticos (example.com y números de

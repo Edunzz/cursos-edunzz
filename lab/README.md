@@ -22,9 +22,9 @@ Bienvenido a tu Codespace. El laboratorio se levanta solo al abrirlo (la primera
 bash lab/scripts/up.sh              # levanta (o vuelve a levantar) todo
 bash lab/scripts/verificar.sh       # ¿llegan métricas, logs y trazas?
 bash lab/scripts/urls.sh            # URLs de este Codespace
-bash lab/scripts/token-grafana.sh   # token de solo lectura para el agente (curso 1, sesión 3)
+bash lab/scripts/token-grafana.sh   # token de solo lectura para el agente (agentes IA, sesión 3)
 bash lab/scripts/falla.sh estado    # fallas: latencia | cola | errores | caida | sorpresa | revelar | reset
-bash lab/scripts/solucion.sh s2     # telemetría corregida (curso 1 sesión 2 y reforzamiento R2)
+bash lab/scripts/solucion.sh s2     # telemetría corregida (agentes IA sesión 2 y reforzamiento R2)
 docker compose -f lab/compose.yaml ps
 docker compose -f lab/compose.yaml logs --tail=50 orders
 ```
@@ -48,7 +48,7 @@ lab/img/            diagrama del entorno
 lab/bin/            promtool, logcli, tempo-cli
 lab/solutions/      soluciones de las sesiones
 lab/plantillas/     guía de prompts, postmortem, comparación y KPIs
-lab/dynatrace/      curso 2: tráfico hacia la VM, eventos por API y DQL
+lab/dynatrace/      Business Events: tráfico hacia la VM, eventos por API y DQL
 ```
 
 ## Antes de irte
