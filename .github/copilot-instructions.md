@@ -1,9 +1,6 @@
 # Instrucciones para GitHub Copilot
 
-Este repositorio tiene dos partes:
-
-1. **Laboratorio de observabilidad** (`lab/`, `.devcontainer/`, `.vscode/mcp.json`): una tienda de juguete instrumentada con OpenTelemetry y un stack open source (Collector, Prometheus, Loki, Tempo, Grafana) que corre dentro del Codespace.
-2. **Sitio de los cursos** (`documents/`, `assets/`, `index.html`): DocPages publicado en GitHub Pages. Para crear o editar documentos sigue el skill [`.github/skills/documentation-pages/SKILL.md`](skills/documentation-pages/SKILL.md).
+Este repositorio contiene el **laboratorio de observabilidad** de los tres cursos (`lab/`, `.devcontainer/`, `.vscode/mcp.json`): una tienda de juguete instrumentada con OpenTelemetry y un stack open source (Collector, Prometheus, Loki, Tempo, Grafana) que corre dentro del Codespace. Las guías de los cursos no están aquí: se publican en Google Apps Script (enlaces en el `README.md`).
 
 ## Cuando analices el sistema (agente de observabilidad)
 

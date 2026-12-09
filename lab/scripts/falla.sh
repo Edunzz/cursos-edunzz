@@ -2,12 +2,13 @@
 # Desarrollado por Jose Eduardo Romero Jimenez
 # https://github.com/Edunzz
 #
-# Inyecta fallas controladas y reversibles (curso 1, sesiones 5 y 7).
+# Inyecta fallas controladas y reversibles (curso 1: sesiones 5 y 7 | reforzamiento: R3, R4 y R5).
 #
 #   bash lab/scripts/falla.sh latencia   payments tarda +1,5 s en el 80 % de los cobros
+#   bash lab/scripts/falla.sh cola       payments tarda +3 s solo en el 5 % de los cobros
 #   bash lab/scripts/falla.sh errores    payments responde 503 en el 30 % de los cobros
 #   bash lab/scripts/falla.sh caida      se detiene payments (caída de dependencia)
-#   bash lab/scripts/falla.sh sorpresa [semilla]  UNA falla sin decir cuál (sesión 7)
+#   bash lab/scripts/falla.sh sorpresa [semilla]  UNA falla sin decir cuál (curso 1 S7 y R5)
 #   bash lab/scripts/falla.sh revelar    dice qué falla sorpresa estaba activa
 #   bash lab/scripts/falla.sh estado     muestra lo que está activo
 #   bash lab/scripts/falla.sh reset      apaga todo y vuelve a levantar payments
@@ -47,6 +48,10 @@ case "${1:-}" in
         reset_all
         admin 8082 POST '{"latencyMs":1500,"latencyRatio":0.8}'
         ok "Falla activa: latencia en el cobro. Anota la hora: $(date +%H:%M:%S)" ;;
+    cola)
+        reset_all
+        admin 8082 POST '{"latencyMs":3000,"latencyRatio":0.05}'
+        ok "Falla activa: +3 s solo en el 5 % de los cobros. Anota la hora: $(date +%H:%M:%S)" ;;
     errores)
         reset_all
         admin 8082 POST '{"errorRate":0.3}'
@@ -85,6 +90,6 @@ case "${1:-}" in
         rm -f "${SECRET_FILE}"
         ok "Sin fallas activas." ;;
     *)
-        sed -n '5,13p' "$0" | sed 's/^# \{0,1\}//'
+        sed -n '5,14p' "$0" | sed 's/^# \{0,1\}//'
         exit 1 ;;
 esac

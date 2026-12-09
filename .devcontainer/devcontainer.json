@@ -1,12 +1,12 @@
 // Desarrollado por Jose Eduardo Romero Jimenez
 // https://github.com/Edunzz
 //
-// Codespace de los cursos de observabilidad.
+// Codespace de los laboratorios de los cursos de observabilidad.
 // - Docker-in-Docker: el stack de lab/compose.yaml corre dentro del Codespace.
 // - Al crear: lab/scripts/setup.sh (secretos, logcli). Al arrancar: lab/scripts/up.sh.
 // - 4 núcleos / 16 GB: tienda + Collector + Prometheus + Loki + Tempo + Grafana.
 {
-  "name": "Cursos de observabilidad",
+  "name": "Laboratorios de observabilidad",
   "build": {
     "dockerfile": "Dockerfile"
   },

@@ -1,8 +1,8 @@
 # Laboratorio de observabilidad
 
-Bienvenido a tu Codespace. El laboratorio se levanta solo al abrirlo (la primera vez tarda 3-5 minutos). Las guías paso a paso están en el **sitio de los cursos** (enlace en el [README](../README.md) del repositorio).
+Bienvenido a tu Codespace. El laboratorio se levanta solo al abrirlo (la primera vez tarda 3-5 minutos). Es el mismo para los tres cursos; las guías paso a paso están en el **sitio de tu curso** (enlaces en el [README](../README.md) del repositorio).
 
-![Entorno del laboratorio en GitHub Codespaces](../documents/images/entorno-codespaces.drawio.png)
+![Entorno del laboratorio en GitHub Codespaces](img/entorno-codespaces.drawio.png)
 
 ## Qué corre aquí
 
@@ -23,8 +23,8 @@ bash lab/scripts/up.sh              # levanta (o vuelve a levantar) todo
 bash lab/scripts/verificar.sh       # ¿llegan métricas, logs y trazas?
 bash lab/scripts/urls.sh            # URLs de este Codespace
 bash lab/scripts/token-grafana.sh   # token de solo lectura para el agente (curso 1, sesión 3)
-bash lab/scripts/falla.sh estado    # fallas activas (sesiones 5 y 7)
-bash lab/scripts/solucion.sh s2     # aplica la solución de la sesión 2
+bash lab/scripts/falla.sh estado    # fallas: latencia | cola | errores | caida | sorpresa | revelar | reset
+bash lab/scripts/solucion.sh s2     # telemetría corregida (curso 1 sesión 2 y reforzamiento R2)
 docker compose -f lab/compose.yaml ps
 docker compose -f lab/compose.yaml logs --tail=50 orders
 ```
@@ -44,6 +44,7 @@ lab/app/            la tienda (frontend, orders, payments, loadgen)
 lab/otel-collector/ configuración del Collector
 lab/prometheus/ lab/loki/ lab/tempo/ lab/grafana/   backends y dashboards
 lab/scripts/        levantar, verificar, fallas, token del agente, soluciones
+lab/img/            diagrama del entorno
 lab/bin/            promtool, logcli, tempo-cli
 lab/solutions/      soluciones de las sesiones
 lab/plantillas/     guía de prompts, postmortem, comparación y KPIs
