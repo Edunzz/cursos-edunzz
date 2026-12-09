@@ -1,0 +1,9 @@
+// Curso 2, sesión 4. Embudo de la última hora (conteo de eventos por paso).
+// Conversión = checkouts / vistas de producto; abandono = carritos sin checkout.
+fetch bizevents, from: now() - 1h
+| filter event.provider == "tienda.<alumno>"
+| summarize vistas = countIf(event.type == "tienda.producto.visto"),
+            carritos = countIf(event.type == "tienda.carrito.agregado"),
+            checkouts = countIf(event.type == "tienda.checkout")
+| fieldsAdd conversion_pct = round(100.0 * checkouts / vistas, decimals: 1),
+            abandono_carrito_pct = round(100.0 * (carritos - checkouts) / carritos, decimals: 1)

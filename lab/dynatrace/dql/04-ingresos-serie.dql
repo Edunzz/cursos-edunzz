@@ -1,0 +1,4 @@
+// Curso 2, sesión 4. Serie de tiempo de ingresos y pedidos cada 5 minutos.
+fetch bizevents, from: now() - 2h
+| filter event.provider == "tienda.<alumno>" and event.type == "tienda.checkout"
+| makeTimeseries ingresos = sum(toDouble(total)), pedidos = count(), interval: 5m

@@ -1,0 +1,203 @@
+# Desarrollado por Jose Eduardo Romero Jimenez
+# https://github.com/Edunzz
+#
+# Laboratorio de observabilidad: tienda de juguete + stack open source.
+#
+#   loadgen → frontend → orders → payments            (Node.js + OpenTelemetry)
+#                 │          │         │
+#                 └──────────┴─────────┴──OTLP──► otel-collector
+#                                                   ├─► tempo       (trazas)
+#                                                   ├─► prometheus  (métricas + RED)
+#                                                   └─► loki        (logs)
+#                                         grafana ◄─┘ (lee las tres)
+#
+# Se levanta solo al abrir el Codespace (lab/scripts/up.sh). Todo es HTTP
+# plano y con datos sintéticos: es un laboratorio, no producción.
+# Versiones fijadas (nunca «latest»); actualízalas aquí y en lab/bin/*.
+
+name: obs-lab
+
+networks:
+  default:
+    # Nombre fijo: el servidor MCP de Grafana (.vscode/mcp.json) y los CLI de
+    # lab/bin se conectan a esta red para llamar a grafana, loki, tempo…
+    name: obs-lab
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+x-app-env: &app-env
+  NODE_OPTIONS: "--require ./src/telemetry.js"
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+  OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+  OTEL_RESOURCE_ATTRIBUTES: service.namespace=tienda,deployment.environment.name=lab,service.version=1.0.0
+  OTEL_METRIC_EXPORT_INTERVAL: "10000"
+
+x-app-health: &app-health
+  interval: 10s
+  timeout: 3s
+  retries: 6
+  start_period: 10s
+
+services:
+  # ── Aplicación ──────────────────────────────────────────────────────────
+  frontend:
+    build: ./app
+    image: obs-lab/tienda:local
+    command: ["node", "src/frontend.js"]
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      <<: *app-env
+      OTEL_SERVICE_NAME: frontend
+      ORDERS_URL: http://orders:8081
+    ports:
+      - "8080:8080"
+    depends_on:
+      orders:
+        condition: service_healthy
+    healthcheck:
+      <<: *app-health
+      test: ["CMD", "node", "-e", "fetch('http://localhost:8080/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+    logging: *logging
+
+  orders:
+    build: ./app
+    image: obs-lab/tienda:local
+    command: ["node", "src/orders.js"]
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      <<: *app-env
+      OTEL_SERVICE_NAME: orders
+      PAYMENTS_URL: http://payments:8082
+    ports:
+      - "127.0.0.1:8081:8081" # API de fallas: solo desde la terminal del Codespace
+    depends_on:
+      otel-collector:
+        condition: service_started
+    healthcheck:
+      <<: *app-health
+      test: ["CMD", "node", "-e", "fetch('http://localhost:8081/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+    logging: *logging
+
+  payments:
+    build: ./app
+    image: obs-lab/tienda:local
+    command: ["node", "src/payments.js"]
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      <<: *app-env
+      # SESIÓN 2: este nombre no le dice nada a nadie (ni al agente). Cámbialo a «payments».
+      OTEL_SERVICE_NAME: svc-pay-01
+    ports:
+      - "127.0.0.1:8082:8082" # API de fallas: solo desde la terminal del Codespace
+    depends_on:
+      otel-collector:
+        condition: service_started
+    healthcheck:
+      <<: *app-health
+      test: ["CMD", "node", "-e", "fetch('http://localhost:8082/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+    logging: *logging
+
+  loadgen:
+    build: ./app
+    image: obs-lab/tienda:local
+    command: ["node", "src/loadgen.js"]
+    restart: unless-stopped
+    environment:
+      TIENDA_URL: http://frontend:8080
+      VISITS_PER_SECOND: "2"
+    depends_on:
+      frontend:
+        condition: service_healthy
+    logging: *logging
+
+  # ── Observabilidad ──────────────────────────────────────────────────────
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.166.0
+    command: ["--config=/etc/otelcol-contrib/config.yaml"]
+    restart: unless-stopped
+    volumes:
+      - ./otel-collector/config.yaml:/etc/otelcol-contrib/config.yaml:ro
+    ports:
+      - "127.0.0.1:4318:4318" # OTLP/HTTP para pruebas manuales
+    depends_on:
+      - tempo
+      - loki
+      - prometheus
+    logging: *logging
+
+  prometheus:
+    image: prom/prometheus:v3.16.0
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--storage.tsdb.retention.time=3d"
+      - "--web.enable-remote-write-receiver"
+    restart: unless-stopped
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "127.0.0.1:9090:9090"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:9090/-/ready || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+    logging: *logging
+
+  loki:
+    image: grafana/loki:3.7.11
+    command: ["-config.file=/etc/loki/config.yaml"]
+    restart: unless-stopped
+    volumes:
+      - ./loki/config.yaml:/etc/loki/config.yaml:ro
+    ports:
+      - "127.0.0.1:3100:3100"
+    logging: *logging
+
+  tempo:
+    image: grafana/tempo:2.10.10
+    command: ["-config.file=/etc/tempo/config.yaml"]
+    restart: unless-stopped
+    volumes:
+      - ./tempo/config.yaml:/etc/tempo/config.yaml:ro
+    ports:
+      - "127.0.0.1:3200:3200" # API, TraceQL y servidor MCP (/api/mcp)
+    logging: *logging
+
+  grafana:
+    image: grafana/grafana:13.3.3
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_NEWS_NEWS_FEED_ENABLED: "false"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "3000:3000"
+    depends_on:
+      prometheus:
+        condition: service_healthy
+      loki:
+        condition: service_started
+      tempo:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:3000/api/health || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 15s
+    logging: *logging

@@ -1,0 +1,42 @@
+# Desarrollado por Jose Eduardo Romero Jimenez
+# https://github.com/Edunzz
+#
+# Curso 2: la tienda en la VM COMPARTIDA del instructor, monitoreada por
+# OneAgent en modo Full-Stack (requisito de Dynatrace para capturar business
+# events con OneAgent). Sin OpenTelemetry: OneAgent instrumenta Node.js solo.
+# Los alumnos generan tráfico desde su Codespace (lab/dynatrace/trafico.sh).
+#
+#   docker compose -f lab/dynatrace/vm/compose.vm.yaml up -d --build
+
+name: tienda-vm
+
+services:
+  frontend:
+    build: ../../app
+    image: obs-lab/tienda:local
+    command: ["node", "src/frontend.js"]
+    restart: unless-stopped
+    environment:
+      ORDERS_URL: http://orders:8081
+      SERVICE_ROLE: frontend
+    ports:
+      - "8080:8080"
+    depends_on: [orders]
+
+  orders:
+    build: ../../app
+    image: obs-lab/tienda:local
+    command: ["node", "src/orders.js"]
+    restart: unless-stopped
+    environment:
+      PAYMENTS_URL: http://payments:8082
+      SERVICE_ROLE: orders
+    depends_on: [payments]
+
+  payments:
+    build: ../../app
+    image: obs-lab/tienda:local
+    command: ["node", "src/payments.js"]
+    restart: unless-stopped
+    environment:
+      SERVICE_ROLE: payments

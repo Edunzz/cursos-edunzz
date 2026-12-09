@@ -1,0 +1,19 @@
+{
+  "name": "Cursos de Observabilidad",
+  "short_name": "Observabilidad",
+  "description": "Procedimientos, guías de laboratorio y pruebas de práctica publicados desde Markdown.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#1f2a44",
+  "icons": [
+    {
+      "src": "assets/icons/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

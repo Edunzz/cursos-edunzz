@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Desarrollado por Jose Eduardo Romero Jimenez
+# https://github.com/Edunzz
+#
+# promtool del laboratorio (viene en la imagen oficial de Prometheus).
+# Usa la red del Codespace, así que Prometheus está en http://localhost:9090.
+#   promtool query instant http://localhost:9090 'up'
+#   promtool check rules mi-regla.yml
+exec docker run --rm -i --network host -v "${PWD}:/work" -w /work \
+    --entrypoint promtool prom/prometheus:v3.16.0 "$@"

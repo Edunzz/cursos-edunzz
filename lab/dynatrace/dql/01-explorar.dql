@@ -1,0 +1,5 @@
+// Curso 2, sesión 4. ¿Qué eventos de negocio tengo? Reemplaza <alumno>.
+fetch bizevents, from: now() - 30m
+| filter event.provider == "tienda.<alumno>" or event.provider == "logistica.<alumno>"
+| summarize eventos = count(), by: { event.provider, event.type }
+| sort eventos desc

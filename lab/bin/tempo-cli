@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Desarrollado por Jose Eduardo Romero Jimenez
+# https://github.com/Edunzz
+#
+# tempo-cli del laboratorio (imagen oficial grafana/tempo-cli).
+# Usa la red del Codespace: Tempo está en localhost:3200.
+#   tempo-cli query api search localhost:3200 '{status = error}' now-15m now
+#   tempo-cli query api trace-id http://localhost:3200 <trace-id>
+#   tempo-cli query api search-tag-values localhost:3200 resource.service.name
+exec docker run --rm -i --network host grafana/tempo-cli:2.10.10 "$@"

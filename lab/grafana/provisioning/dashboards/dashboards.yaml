@@ -1,0 +1,10 @@
+# Desarrollado por Jose Eduardo Romero Jimenez
+# https://github.com/Edunzz
+apiVersion: 1
+providers:
+  - name: laboratorio
+    folder: Laboratorio
+    type: file
+    allowUiUpdates: true
+    options:
+      path: /var/lib/grafana/dashboards

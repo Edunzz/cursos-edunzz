@@ -1,0 +1,6 @@
+// Curso 2, sesiones 3 y 4. Entregas del sistema de logística (vía API),
+// después de normalizarlas en OpenPipeline.
+fetch bizevents, from: now() - 1h
+| filter event.provider == "logistica.<alumno>"
+| fields timestamp, pedido, monto, region, courier, cliente_email
+| sort timestamp desc

@@ -1,0 +1,3 @@
+// Curso 2, sesión 5. Métrica extraída en OpenPipeline (sesión 3): ingresos por minuto.
+// Es la consulta del detector de anomalías (Davis) del KPI.
+timeseries ingresos = sum(bizevents.<alumno>.checkout_total), interval: 1m

@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Desarrollado por Jose Eduardo Romero Jimenez
+# https://github.com/Edunzz
+#
+# logcli del laboratorio (binario oficial de la release de Loki, lo instala
+# lab/scripts/setup.sh en lab/.state/bin). Loki está en http://localhost:3100.
+#   logcli query '{service_name="orders"}' --since=15m --limit=20
+#   logcli labels service_name
+BIN="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/.state/bin/logcli"
+if [[ ! -x "${BIN}" ]]; then
+    echo "logcli no está instalado. Ejecuta: bash lab/scripts/setup.sh" >&2
+    exit 1
+fi
+export LOKI_ADDR="${LOKI_ADDR:-http://localhost:3100}"
+exec "${BIN}" "$@"

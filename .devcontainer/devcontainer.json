@@ -1,0 +1,48 @@
+// Desarrollado por Jose Eduardo Romero Jimenez
+// https://github.com/Edunzz
+//
+// Codespace de los cursos de observabilidad.
+// - Docker-in-Docker: el stack de lab/compose.yaml corre dentro del Codespace.
+// - Al crear: lab/scripts/setup.sh (secretos, logcli). Al arrancar: lab/scripts/up.sh.
+// - 4 núcleos / 16 GB: tienda + Collector + Prometheus + Loki + Tempo + Grafana.
+{
+  "name": "Cursos de observabilidad",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "16gb",
+    "storage": "32gb"
+  },
+  "remoteEnv": {
+    "PATH": "${containerEnv:PATH}:${containerWorkspaceFolder}/lab/bin"
+  },
+  "forwardPorts": [3000, 8080, 9090],
+  "portsAttributes": {
+    "3000": { "label": "Grafana", "onAutoForward": "notify" },
+    "8080": { "label": "Tienda (frontend)", "onAutoForward": "silent" },
+    "9090": { "label": "Prometheus", "onAutoForward": "silent" }
+  },
+  "otherPortsAttributes": {
+    "onAutoForward": "ignore"
+  },
+  "postCreateCommand": "bash lab/scripts/setup.sh",
+  "postStartCommand": "bash lab/scripts/up.sh",
+  "customizations": {
+    "codespaces": {
+      "openFiles": ["lab/README.md"]
+    },
+    "vscode": {
+      "extensions": [
+        "GitHub.copilot-chat",
+        "ms-azuretools.vscode-containers",
+        "redhat.vscode-yaml"
+      ]
+    }
+  }
+}

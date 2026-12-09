@@ -1,0 +1,93 @@
+# Desarrollado por Jose Eduardo Romero Jimenez
+# https://github.com/Edunzz
+#
+# OpenTelemetry Collector del laboratorio (imagen contrib, versión en compose.yaml).
+#
+#   apps ──OTLP──► receivers ─► processors ─► exporters ─► Tempo / Prometheus / Loki
+#                                   │
+#                                   └─► connector spanmetrics: métricas RED desde las trazas
+#
+# SOLUCIÓN DE LA SESIÓN 2: incluye el procesador transform/pii, que enmascara
+# emails y números de tarjeta en logs y quita la PII de los spans ANTES de que
+# salgan del Collector (y, por lo tanto, antes de que lleguen a un LLM).
+
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  # Protege al Collector si llega una avalancha de datos.
+  memory_limiter:
+    check_interval: 1s
+    limit_percentage: 80
+    spike_limit_percentage: 20
+  # Agrupa antes de exportar.
+  batch:
+    timeout: 2s
+  # Enmascara PII. OTTL: las rutas log.* y span.* indican el contexto.
+  transform/pii:
+    error_mode: ignore
+    log_statements:
+      # En OTTL la barra invertida se escribe doble: \\d = dígito, \\. = punto.
+      - 'replace_pattern(log.body, "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}", "[EMAIL]")'
+      - 'replace_pattern(log.body, "\\b(?:\\d[ -]?){11,15}\\d\\b", "[TARJETA]")'
+      - 'set(log.attributes["cliente.email"], "[EMAIL]") where log.attributes["cliente.email"] != nil'
+      - 'delete_key(log.attributes, "pago.tarjeta")'
+    trace_statements:
+      - 'delete_key(span.attributes, "cliente.email")'
+
+connectors:
+  # Calcula Rate / Errors / Duration por servicio y span a partir de las trazas.
+  # En Prometheus: traces_span_metrics_calls_total y
+  # traces_span_metrics_duration_milliseconds_bucket.
+  spanmetrics:
+    histogram:
+      explicit:
+        buckets: [10ms, 25ms, 50ms, 100ms, 250ms, 500ms, 1s, 2s, 5s]
+    dimensions:
+      - name: http.request.method
+      - name: http.response.status_code
+      - name: http.route
+    metrics_flush_interval: 15s
+
+exporters:
+  otlp/tempo:
+    endpoint: tempo:4317
+    tls:
+      insecure: true
+  otlphttp/loki:
+    endpoint: http://loki:3100/otlp
+  prometheus:
+    endpoint: 0.0.0.0:8889
+    # Convierte atributos de recurso (service.name…) en etiquetas: service_name.
+    resource_to_telemetry_conversion:
+      enabled: true
+  debug:
+    verbosity: basic
+
+extensions:
+  health_check:
+    endpoint: 0.0.0.0:13133
+
+service:
+  extensions: [health_check]
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, transform/pii, batch]
+      exporters: [otlp/tempo, spanmetrics]
+    metrics:
+      receivers: [otlp, spanmetrics]
+      processors: [memory_limiter, batch]
+      exporters: [prometheus]
+    logs:
+      receivers: [otlp]
+      processors: [memory_limiter, transform/pii, batch]
+      exporters: [otlphttp/loki]
+  telemetry:
+    logs:
+      level: info

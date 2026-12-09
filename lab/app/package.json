@@ -1,0 +1,30 @@
+{
+  "name": "tienda-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tienda de juguete (frontend, orders, payments y generador de carga) para los laboratorios de observabilidad. Datos 100% sintéticos.",
+  "license": "MIT",
+  "author": "Jose Eduardo Romero Jimenez (https://github.com/Edunzz)",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "frontend": "node --require ./src/telemetry.js src/frontend.js",
+    "orders": "node --require ./src/telemetry.js src/orders.js",
+    "payments": "node --require ./src/telemetry.js src/payments.js",
+    "loadgen": "node src/loadgen.js"
+  },
+  "dependencies": {
+    "@opentelemetry/api": "1.10.0",
+    "@opentelemetry/auto-instrumentations-node": "0.84.1",
+    "@opentelemetry/exporter-logs-otlp-http": "0.302.0",
+    "@opentelemetry/exporter-metrics-otlp-http": "0.302.0",
+    "@opentelemetry/exporter-trace-otlp-http": "0.302.0",
+    "@opentelemetry/resources": "3.1.2",
+    "@opentelemetry/sdk-logs": "3.1.2",
+    "@opentelemetry/sdk-metrics": "3.1.2",
+    "@opentelemetry/sdk-node": "0.302.0",
+    "express": "5.3.0",
+    "pino": "10.4.0"
+  }
+}
